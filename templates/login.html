@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ADEDE);
+            background-size: 600% 600%;
+            animation: wave 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes wave {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .box {
+            margin-top: 120px;
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        input {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: black;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        .error {
+            color: yellow;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🔐 Login</h2>
+
+    <form method="POST">
+        <input name="username" placeholder="Username" required><br>
+        <input name="password" type="password" placeholder="Password" required><br>
+        <button>Login</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p>Don't have an account?</p>
+    <a href="/register"><button>Register</button></a>
+</div>
+
+</body>
+</html>

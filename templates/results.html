@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fashion Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ADEDE);
+            background-size: 600% 600%;
+            animation: wave 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes wave {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            margin: 15px;
+        }
+
+        img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            margin-top: 8px;
+            font-size: 16px;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 8px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            background: black;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔥 Fashion Recommendations</h1>
+
+<!-- BACK -->
+<a href="/">
+    <button>⬅ Back</button>
+</a>
+
+<!-- MAIN RESULTS -->
+<div class="grid">
+    {% for item in items %}
+        <div class="card">
+            <img src="{{ item.url }}">
+
+            <div class="badge">
+                🔥 {{ item.popularity }}% liked
+            </div>
+
+            <a href="/similar?query={{ item.query }}">
+                <button>View Similar</button>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- 👗 COMPLETE OUTFIT -->
+<h2>👗 Complete Your Outfit</h2>
+
+<!-- TOP -->
+{% if top_items %}
+<h3>👕 Tops</h3>
+<div class="grid">
+    {% for item in top_items %}
+        <div class="card">
+            <img src="{{ item.url }}">
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- BOTTOM -->
+{% if bottom_items %}
+<h3>👖 Bottoms</h3>
+<div class="grid">
+    {% for item in bottom_items %}
+        <div class="card">
+            <img src="{{ item.url }}">
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- FOOTWEAR -->
+{% if footwear_items %}
+<h3>👟 Footwear</h3>
+<div class="grid">
+    {% for item in footwear_items %}
+        <div class="card">
+            <img src="{{ item.url }}">
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- LOGOUT -->
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+</body>
+</html>

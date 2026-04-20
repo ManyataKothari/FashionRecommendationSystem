@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fashion AI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ADEDE);
+    background-size: 600% 600%;
+    animation: wave 12s ease infinite;
+    color: white;
+}
+
+/* 🌊 Wave animation */
+@keyframes wave {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    width: 60%;
+    margin: 80px auto;
+    text-align: center;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+.box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.option {
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option:hover {
+    transform: scale(1.15);
+}
+
+.color-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 10px;
+    cursor: pointer;
+    border: 3px solid white;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="title">Select Gender</h2>
+
+<div id="step1" class="box">
+    <div class="option" onclick="nextStep('gender','female',2)">Female</div>
+    <div class="option" onclick="nextStep('gender','male',2)">Male</div>
+</div>
+
+<div id="step2" class="box hidden">
+    <div class="color-box" style="background:blue" onclick="nextStep('color','blue',3)"></div>
+    <div class="color-box" style="background:black" onclick="nextStep('color','black',3)"></div>
+    <div class="color-box" style="background:white" onclick="nextStep('color','white',3)"></div>
+    <div class="color-box" style="background:red" onclick="nextStep('color','red',3)"></div>
+    <div class="color-box" style="background:pink" onclick="nextStep('color','pink',3)"></div>
+</div>
+
+<div id="step3" class="box hidden">
+    <div class="option" onclick="nextStep('theme','casual',4)">Casual</div>
+    <div class="option" onclick="nextStep('theme','formal',4)">Formal</div>
+    <div class="option" onclick="nextStep('theme','party',4)">Party</div>
+</div>
+
+<div id="step4" class="box hidden">
+    <div class="option" onclick="finish('top')">Top</div>
+    <div class="option" onclick="finish('bottom')">Bottom</div>
+    <div class="option" onclick="finish('footwear')">Footwear</div>
+</div>
+
+</div>
+
+<script>
+let data = {};
+
+function nextStep(key, value, step) {
+    data[key] = value;
+
+    document.querySelectorAll("#step1,#step2,#step3,#step4")
+        .forEach(e => e.classList.add("hidden"));
+
+    document.getElementById("step"+step).classList.remove("hidden");
+
+    const titles = ["Select Gender","Select Color","Select Theme","Select Type"];
+    document.getElementById("title").innerText = titles[step-1];
+}
+
+function finish(type) {
+    data["type"] = type;
+
+    const query = `gender=${data.gender}&color=${data.color}&theme=${data.theme}&type=${data.type}`;
+    window.location.href = `/results?${query}`;
+}
+</script>
+
+</body>
+</html>

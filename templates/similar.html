@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Similar Items</title>
+</head>
+
+<body style="background:black; color:white; text-align:center;">
+
+<h1>Similar Items</h1>
+
+{% for item in items %}
+    <img src="{{ item.url }}" width="200" style="margin:10px; border-radius:10px;">
+{% endfor %}
+
+<br><br>
+<a href="/">⬅ Back</a>
+
+</body>
+</html>
