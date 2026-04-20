@@ -71,7 +71,7 @@
 
 <body>
 
-<h1>🔥 Fashion Recommendations</h1>
+<h1> Fashion Recommendations</h1>
 
 <!-- BACK -->
 <a href="/">
@@ -85,7 +85,7 @@
             <img src="{{ item.url }}">
 
             <div class="badge">
-                🔥 {{ item.popularity }}% liked
+                 {{ item.popularity }}% liked
             </div>
 
             <a href="/similar?query={{ item.query }}">
@@ -96,11 +96,11 @@
 </div>
 
 <!-- 👗 COMPLETE OUTFIT -->
-<h2>👗 Complete Your Outfit</h2>
+<h2> Complete Your Outfit</h2>
 
 <!-- TOP -->
 {% if top_items %}
-<h3>👕 Tops</h3>
+<h3> Tops</h3>
 <div class="grid">
     {% for item in top_items %}
         <div class="card">
@@ -112,7 +112,7 @@
 
 <!-- BOTTOM -->
 {% if bottom_items %}
-<h3>👖 Bottoms</h3>
+<h3> Bottoms</h3>
 <div class="grid">
     {% for item in bottom_items %}
         <div class="card">
@@ -124,7 +124,7 @@
 
 <!-- FOOTWEAR -->
 {% if footwear_items %}
-<h3>👟 Footwear</h3>
+<h3> Footwear</h3>
 <div class="grid">
     {% for item in footwear_items %}
         <div class="card">
